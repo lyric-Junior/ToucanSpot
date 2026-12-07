@@ -1,0 +1,58 @@
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'br.com.hotspot'
+version = '1.0.0'
+description = 'Sistema de gerenciamento de acesso Wi-Fi MikroTik'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+dependencies {
+    // Web server
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // JPA starter
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    //Dialect
+    implementation 'org.hibernate.orm:hibernate-community-dialects'
+    // Driver JDBC Firebird
+    runtimeOnly 'org.firebirdsql.jdbc:jaybird:6.0.7'
+    //Spring security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    //Validation constraints etc
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    //RB SSH dependency
+    implementation 'com.hierynomus:sshj:0.41.2'
+    // MONITORAMENTO
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    //Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    // TEST
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
